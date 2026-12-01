@@ -1,0 +1,17 @@
+name: Concord regression
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Discovery and client regression
+        run: python3 -m unittest discover -s examples/discovery -v
+      - name: Independent provider regression
+        run: python3 -m unittest discover -s examples/substitution -v
