@@ -1,0 +1,52 @@
+[
+  {
+    "request": {
+      "elapsed_seconds": 3600,
+      "rating": 1200
+    },
+    "response": {
+      "corrected_seconds": 3000
+    }
+  },
+  {
+    "request": {
+      "elapsed_seconds": 1,
+      "rating": 2000
+    },
+    "response": {
+      "corrected_seconds": 1
+    }
+  },
+  {
+    "request": {
+      "elapsed_seconds": 0,
+      "rating": 1
+    },
+    "response": {
+      "corrected_seconds": 0
+    }
+  },
+  {
+    "request": {
+      "elapsed_seconds": 864000,
+      "rating": 1
+    },
+    "response": {
+      "corrected_seconds": 864000000
+    }
+  },
+  {
+    "request": {
+      "elapsed_seconds": 1,
+      "rating": 0
+    },
+    "invalid": true
+  },
+  {
+    "request": {
+      "elapsed_seconds": true,
+      "rating": 1000
+    },
+    "invalid": true
+  }
+]
