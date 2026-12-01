@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Demonstration handicap request v1",
+  "type": "object",
+  "required": [
+    "elapsed_seconds",
+    "rating"
+  ],
+  "properties": {
+    "elapsed_seconds": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 864000
+    },
+    "rating": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    }
+  },
+  "additionalProperties": true
+}
