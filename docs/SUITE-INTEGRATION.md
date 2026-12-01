@@ -33,3 +33,6 @@ Record existing interfaces, offered/consumed capabilities, schemas and version, 
 
 ## Acceptance gates
 Contract fixtures, independent provider substitution, optional provider absence, duplicate/replay handling, incompatible versions, malformed messages, unauthorized/cross-club traffic, outage/recovery and rollback. Network deployment additionally requires verified certificate and broker acceptance. No destructive migration or production cutover without explicit approval.
+
+## Standing development direction — 1 December 2026
+Approved by the owner: all projects continue independently against structured, versioned communication contracts. Concord is a lightweight replaceable adapter where needed, not a prerequisite for ongoing application development or a mandatory runtime. Preserve existing interfaces and business logic; integrate progressively and verify compatibility before assuming a simple adapter change. Do not wait for Concord completion or repeatedly seek approval for established decisions. Escalate genuine security, data integrity or technical dependency blockers. Existing acceptance and production cutover gates remain unchanged. This directive applies to every current and future JNSystems and Sailing-UK software development project.
