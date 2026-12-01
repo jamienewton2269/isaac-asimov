@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Demonstration handicap response v1",
+  "type": "object",
+  "required": [
+    "corrected_seconds"
+  ],
+  "properties": {
+    "corrected_seconds": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 864000000
+    }
+  },
+  "additionalProperties": true
+}
