@@ -1,0 +1,35 @@
+# Concord suite integration directive — v0.1
+Status: approved transition policy; technical protocol remains draft. Not a production cutover authorization.
+
+## Instructions for every development thread
+Retrieve this document, CHARTER.md, STEWARDSHIP.md and docs/PROTOCOL-DRAFT-0.1.md from this repository before implementing an adapter. Inspect the current application source and preserve working functionality. Record the exact Concord revision used. Continue independent development; do not block on unfinished Concord components.
+
+## Integration rules
+Concord is a versioned agreement, not a central controller. Expose capabilities through small replaceable adapters; keep domain logic and data ownership inside each application. No shared database credentials, mandatory SDK, or mandatory central coordinator. Existing interfaces remain until compatibility, rollback and acceptance tests pass. Preserve superseded source in verified Git history or archives; redundant copies may be removed when needed. Never archive secrets.
+
+Use JNS Certificate Manager (Smallstep) for identity and JNS MQTT HA for candidate transport; do not duplicate either. Verify their current implementation before integration. Certificate-only mTLS, hostname verification, DNS-first, IPv6 preference, least privilege, club isolation. Discovery is not authorization. No automatic authority transfer until fencing and recovery are proven. Keep backup/recovery and security bootstrap independent of Concord availability.
+
+## Application readiness register
+All entries initially pending source audit and adapter acceptance.
+| Application | Candidate capabilities |
+|---|---|
+| Certificate Manager | Trust metadata and lifecycle status; restricted management remains separate |
+| MQTT HA | Transport health and availability; transport bootstrap remains independent |
+| Backup Recovery Manager | Backup status, authorized backup/restore requests |
+| RaceDay Manager | Race state, courses, results, authorized race commands |
+| RaceCam | Telemetry and video availability metadata; video stream remains separate |
+| Handicap engine | Versioned calculation requests/results |
+| Club Manager | Authorized minimal membership/vessel data |
+| YBM | Resource availability and booking events |
+| Communications Manager | Notification requests and delivery status |
+| VEYRA | Display content references and status |
+| Adaptive Guidance | Optional guidance capabilities |
+| Ships Watch | Optional watch/time events |
+| V.A.D. | Optional automation capabilities |
+| Home Assistant | Optional scoped integration |
+
+## Required per-project deliverable
+Record existing interfaces, offered/consumed capabilities, schemas and version, identity/authorization boundaries, offline behavior, migration and rollback plan, tests and blockers in a project-local CONCORD-INTEGRATION.md. Link evidence in the central register when verified. Do not report readiness from documentation alone.
+
+## Acceptance gates
+Contract fixtures, independent provider substitution, optional provider absence, duplicate/replay handling, incompatible versions, malformed messages, unauthorized/cross-club traffic, outage/recovery and rollback. Network deployment additionally requires verified certificate and broker acceptance. No destructive migration or production cutover without explicit approval.
