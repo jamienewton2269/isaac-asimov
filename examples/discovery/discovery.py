@@ -11,6 +11,18 @@ class Advertisement:
     sequence: int
     lease: int
 
+def valid_advertisement(ad):
+    return (
+        all(isinstance(x, str) and 1 <= len(x) <= 128
+            for x in (ad.provider, ad.instance, ad.capability))
+        and type(ad.lease) is int and 1 <= ad.lease <= 300
+        and type(ad.sequence) is int and 0 <= ad.sequence <= 9007199254740991
+        and isinstance(ad.versions, (tuple, list))
+        and 1 <= len(ad.versions) <= 16
+        and all(type(v) is int and 1 <= v <= 2147483647 for v in ad.versions)
+        and len(set(ad.versions)) == len(ad.versions)
+    )
+
 class Discovery:
     def __init__(self, clock=monotonic):
         self.clock = clock
@@ -20,13 +32,13 @@ class Discovery:
     def announce(self, identity, ad):
         if identity != ad.provider:
             raise PermissionError('identity mismatch')
-        if not all(isinstance(x, str) and x for x in (ad.provider, ad.instance, ad.capability)) or type(ad.lease) is not int or not 1 <= ad.lease <= 300 or type(ad.sequence) is not int or ad.sequence < 0 or not ad.versions or any(type(v) is not int or v < 1 for v in ad.versions):
+        if not valid_advertisement(ad):
             raise ValueError('invalid advertisement')
         key = (identity, ad.instance, ad.capability)
         if ad.sequence <= self.highwater.get(key, -1):
             return False
         self.highwater[key] = ad.sequence
-        self.active[key] = (ad, self.clock() + ad.lease)
+        self.active[key] = (Advertisement(ad.provider, ad.instance, ad.capability, tuple(ad.versions), ad.sequence, ad.lease), self.clock() + ad.lease)
         return True
 
     def withdraw(self, identity, ad):
