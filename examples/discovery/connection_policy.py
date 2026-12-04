@@ -14,6 +14,9 @@ class ConnectionPolicy:
         self.enabled = False
         self._grants = set()
 
+    def enable(self):
+        self.enabled = True
+
     def approve(self, permission):
         if not isinstance(permission, Permission):
             raise ValueError("invalid permission")
